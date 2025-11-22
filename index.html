@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1976D2">
+    <meta name="description" content="ROAM - Smart Campus Navigation">
+    <title>ROAM - Smart Campus Navigation</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Offline Banner -->
+    <div class="offline-banner" id="offlineBanner">
+        ⚠️ You're offline. Some features may be limited.
+    </div>
+
+    <!-- Home Page (Student - Blue) -->
+    <div class="page active" id="homePage">
+        <div class="header">
+            <div class="header-top">
+                <div>
+                    <div class="logo">📍 ROAM</div>
+                    <div class="header-subtitle">Smart Campus Navigation</div>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="install-btn" id="installBtn">Install App</button>
+                    <button class="settings-btn" onclick="navigateTo('settings')">⚙️</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container fade-in">
+            <div class="search-container">
+                <input type="text" class="search-bar" placeholder="Search Destination" id="searchInput">
+                <span class="search-icon">🔍</span>
+                <span class="voice-icon" onclick="handleVoiceSearch()">🎤</span>
+            </div>
+
+            <div class="action-cards">
+                <div class="action-card primary" onclick="navigateTo('search')">
+                    <div class="action-icon-wrapper">📍</div>
+                    <div class="action-content">
+                        <h3>Search Destination</h3>
+                        <p>Find buildings, rooms & more</p>
+                    </div>
+                </div>
+
+                <div class="action-card" onclick="navigateTo('events')">
+                    <div class="action-icon-wrapper">📅</div>
+                    <div class="action-content">
+                        <h3>Events</h3>
+                        <p>View campus events</p>
+                    </div>
+                </div>
+
+                <div class="action-card" onclick="navigateTo('accessibility')">
+                    <div class="action-icon-wrapper">♿</div>
+                    <div class="action-content">
+                        <h3>Accessibility Mode</h3>
+                        <p>Accessible routes & features</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2>Recent Locations</h2>
+                </div>
+                <div class="location-list">
+                    <div class="location-item" onclick="navigateTo('map', 'Library')">
+                        <div class="location-icon">📚</div>
+                        <div class="location-info">
+                            <h3>Library - Main Hall</h3>
+                        </div>
+                    </div>
+                    <div class="location-item" onclick="navigateTo('map', 'Cafeteria')">
+                        <div class="location-icon">🍽️</div>
+                        <div class="location-info">
+                            <h3>Student Center - Cafeteria</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem; padding: 1rem;">
+                <p style="color: var(--text-light); margin-bottom: 1rem;">Try different themes:</p>
+                <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+                    <button class="chip" onclick="switchTheme('student')">Student (Blue)</button>
+                    <button class="chip" onclick="switchTheme('staff')">Staff (Purple)</button>
+                    <button class="chip" onclick="switchTheme('visitor')">Visitor (Orange)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff Home (Purple) -->
+    <div class="page" id="staffPage">
+        <div class="header">
+            <div class="header-top">
+                <button class="back-btn" onclick="navigateTo('home')">←</button>
+                <button class="settings-btn" onclick="navigateTo('settings')">⚙️</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="welcome-section fade-in">
+                <div class="welcome-header">
+                    <div class="user-icon">👤</div>
+                    <div class="welcome-text">
+                        <h2>Welcome back,</h2>
+                        <h1>Dr. Ahmed</h1>
+                    </div>
+                    <button style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">📅</button>
+                </div>
+
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-card-label">Next Meeting</div>
+                        <div class="info-card-value">2:00 PM</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-label">Location</div>
+                        <div class="info-card-value">Room 304</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 style="margin-bottom: 1rem;">Quick Actions</h2>
+                <div class="action-cards">
+                    <div class="action-card primary" onclick="navigateTo('staffSearch')">
+                        <div class="action-icon-wrapper">📍</div>
+                        <div class="action-content">
+                            <h3>Find Location</h3>
+                            <p>Navigate to your next destination</p>
+                        </div>
+                    </div>
+
+                    <div class="action-card" onclick="alert('Opening schedule...')">
+                        <div class="action-icon-wrapper">📅</div>
+                        <div class="action-content">
+                            <h3>My Schedule</h3>
+                            <p>View all meetings and classes</p>
+                        </div>
+                    </div>
+
+                    <div class="action-card" onclick="alert('Opening recent locations...')">
+                        <div class="action-icon-wrapper">🕐</div>
+                        <div class="action-content">
+                            <h3>Recent Locations</h3>
+                            <p>Quick access to frequent spots</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2>Recent</h2>
+                </div>
+                <div class="location-list">
+                    <div class="location-item" onclick="navigateTo('map', 'Conference Room A')">
+                        <div class="location-icon">🏛️</div>
+                        <div class="location-info">
+                            <h3>Conference Room A</h3>
+                            <p>Building 2, Floor 3</p>
+                        </div>
+                    </div>
+                    <div class="location-item" onclick="navigateTo('map', 'Faculty Lounge')">
+                        <div class="location-icon">☕</div>
+                        <div class="location-info">
+                            <h3>Faculty Lounge</h3>
+                            <p>Building 1, Floor 2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visitor Home (Orange) -->
+    <div class="page" id="visitorPage">
+        <div class="header">
+            <div class="header-top">
+                <div>
+                    <div class="logo">📍 ROAM</div>
+                    <div class="header-subtitle">Campus Visitor Guide</div>
+                </div>
+                <button class="back-btn" onclick="navigateTo('home')">←</button>
+            </div>
+        </div>
+
+        <div class="welcome-section" style="margin: 1rem; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white;">
+            <h2 style="color: white; margin-bottom: 0.5rem;">Welcome, Sarah!</h2>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem;">
+                <span>ℹ️</span>
+                <div>
+                    <h3 style="font-size: 0.875rem; font-weight: 600;">Visitor Information</h3>
+                    <p style="font-size: 0.813rem; opacity: 0.9;">You parked at Lot C. Explore campus services and locations.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2 style="margin-bottom: 1rem;">What are you looking for?</h2>
+                <p style="color: var(--text-light); margin-bottom: 1rem;">Quick access to essential campus locations</p>
+
+                <div class="action-card primary" onclick="navigateTo('quickAccess')" style="margin-bottom: 1rem;">
+                    <div class="action-icon-wrapper">🎯</div>
+                    <div class="action-content">
+                        <h3>Quick Access</h3>
+                        <p>Dining, Parking, & More</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2>Popular for Visitors</h2>
+                </div>
+                <div class="location-list">
+                    <div class="location-item" onclick="navigateTo('map', 'Campus Cafeteria')">
+                        <div class="location-icon">🍽️</div>
+                        <div class="location-info">
+                            <h3>Campus Cafeteria</h3>
+                            <p>Main dining hall</p>
+                        </div>
+                        <div class="location-distance">0.2 mi</div>
+                    </div>
+                    <div class="location-item" onclick="navigateTo('map', 'Library')">
+                        <div class="location-icon">📚</div>
+                        <div class="location-info">
+                            <h3>Library</h3>
+                            <p>Main campus library</p>
+                        </div>
+                        <div class="location-distance">0.3 mi</div>
+                    </div>
+                    <div class="location-item">
+                        <div class="location-icon">🚗</div>
+                        <div class="location-info">
+                            <h3>Parking Lot C</h3>
+                            <p>Your current location</p>
+                        </div>
+                        <div class="location-badge">Here</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Page -->
+    <div class="page" id="searchPage">
+        <div class="header">
+            <div class="header-top">
+                <button class="back-btn" onclick="navigateTo('home')">←</button>
+                <h2 style="color: white; flex: 1; text-align: center;">Search Destination</h2>
+                <div style="width: 40px;"></div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="search-container">
+                <input type="text" class="search-bar" placeholder="Building C Room 305" id="searchInput2">
+                <span class="search-icon">🔍</span>
+                <span class="voice-icon" onclick="handleVoiceSearch()">🎤</span>
+            </div>
+
+            <div class="suggestions">
+                <h3>Suggestions</h3>
+                <div class="suggestion-item" onclick="navigateTo('map', 'Building C - Room 305')">
+                    <span class="suggestion-icon">📍</span>
+                    <div class="suggestion-info">
+                        <h4>Building C - Room 305</h4>
+                        <p>Classroom • 0.3 mi away</p>
+                    </div>
+                </div>
+                <div class="suggestion-item" onclick="navigateTo('map', 'Building C - Entrance')">
+                    <span class="suggestion-icon">📍</span>
+                    <div class="suggestion-info">
+                        <h4>Building C - Entrance</h4>
+                        <p>Building • 0.3 mi away</p>
+                    </div>
+                </div>
+                <div class="suggestion-item" onclick="navigateTo('map', 'Building C - Room 201')">
+                    <span class="suggestion-icon">📍</span>
+                    <div class="suggestion-info">
+                        <h4>Building C - Room 201</h4>
+                        <p>Classroom • 0.3 mi away</p>
+                    </div>
+                </div>
+                <button class="btn">Find Route</button>
+            </div>
+
+            <div class="section">
+                <h3 style="margin-bottom: 1rem; color: var(--text-light);">Popular Destinations</h3>
+                <div class="popular-chips">
+                    <span class="chip" onclick="navigateTo('map', 'Library')">Library</span>
+                    <span class="chip" onclick="navigateTo('map', 'Student Center')">Student Center</span>
+                    <span class="chip" onclick="navigateTo('map', 'Gym')">Gym</span>
+                    <span class="chip" onclick="navigateTo('map', 'Parking Lot A')">Parking Lot A</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff Search Page -->
+    <div class="page" id="staffSearchPage">
+        <div class="header">
+            <div class="header-top">
+                <button class="back-btn" onclick="navigateTo('staff')">←</button>
+                <h2 style="color: white; flex: 1; text-align: center;">Find Location</h2>
+                <div style="width: 40px;"></div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="search-container">
+                <input type="text" class="search-bar" placeholder="Search for rooms, buildings...">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="suggestions">
+                <h3>📅 Today's Meetings</h3>
+                <div class="suggestion-item" onclick="navigateTo('map', 'Conference Room A')">
+                    <div style="background: rgba(123, 44, 191, 0.1); padding: 0.5rem; border-radius: 8px; min-width: 60px; text-align: center;">
+                        <div style="font-size: 0.75rem; color: var(--primary);">2:00</div>
+                        <div style="font-size: 0.75rem; color: var(--primary);">PM</div>
+                    </div>
+                    <div class="suggestion-info" style="flex: 1;">
+                        <h4>Department Meeting</h4>
+                        <p>📍 Conference Room A • Building 2, Floor 3</p>
+                        <p>🕐 1 hour</p>
+                    </div>
+                </div>
+
+                <div class="suggestion-item" onclick="navigateTo('map', 'Office 304')">
+                    <div style="background: rgba(123, 44, 191, 0.1); padding: 0.5rem; border-radius: 8px; min-width: 60px; text-align: center;">
+                        <div style="font-size: 0.75rem; color: var(--primary);">3:30</div>
+                        <div style="font-size: 0.75rem; color: var(--primary);">PM</div>
+                    </div>
+                    <div class="suggestion-info" style="flex: 1;">
+                        <h4>Student Office Hours</h4>
+                        <p>📍 Office 304 • Building 1, Floor 3</p>
+                        <p>🕐 2 hours</p>
+                    </div>
+                </div>
+
+                <div class="suggestion-item" onclick="navigateTo('map', 'Room 201')">
+                    <div style="background: rgba(123, 44, 191, 0.1); padding: 0.5rem; border-radius: 8px; min-width: 60px; text-align: center;">
+                        <div style="font-size: 0.75rem; color: var(--primary);">5:00</div>
+                        <div style="font-size: 0.75rem; color: var(--primary);">PM</div>
+                    </div>
+                    <div class="suggestion-info" style="flex: 1;">
+                        <h4>Research Committee</h4>
+                        <p>📍 Room 201 • Building 3, Floor 2</p>
+                        <p>🕐 1.5 hours</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 style="margin-bottom: 1rem;">Quick Access</h3>
+                <div class="quick-access-grid">
+                    <div class="quick-card" onclick="navigateTo('map', 'My Office')">
+                        <div class="quick-card-icon">📍</div>
+                        <h3>My Office</h3>
+                        <p>Room 304</p>
+                    </div>
+                    <div class="quick-card" onclick="navigateTo('map', 'Main Hall')">
+                        <div class="quick-card-icon">📍</div>
+                        <h3>Main Hall</h3>
+                        <p>Building 1</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Access Page (Visitor) -->
+    <div class="page" id="quickAccessPage">
+        <div class="header">
+            <div class="header-top">
+                <button class="back-btn" onclick="navigateTo('visitor')">←</button>
+                <h2 style="color: white; flex: 1; text-align: center;">Quick Access</h2>
+                <div style="width: 40px;"></div>
+            </div>
+        </div>
+
+        <div class="container">
+            <p style="color: white; text-align: center; padding: 1rem;">Find essential campus locations</p>
+
+            <div class="quick-access-grid" style="margin-top: 1rem;">
+                <div class="quick-card" onclick="navigateTo('map', 'Campus Cafeteria')">
+                    <div class="quick-card-icon">🍽️</div>
+                    <h3>Dining</h3>
+                    <p>Cafeterias & Restaurants</p>
+                </div>
+
+                <div class="quick-card" onclick="navigateTo('map', 'Parking')">
+                    <div class="quick-card-icon">🚗</div>
+                    <h3>Parking</h3>
+                    <p>Lots & Garages</p>
+                </div>
+
+                <div class="quick-card" onclick="navigateTo('map', 'Library')">
+                    <div class="quick-card-icon">📚</div>
+                    <h3>Library</h3>
+                    <p>Study & Resources</p>
+                </div>
+
+                <div class="quick-card" onclick="navigateTo('map', 'Campus Buildings')">
+                    <div class="quick-card-icon">🏛️</div>
+                    <h3>Buildings</h3>
+                    <p>Campus Map</p>
+                </div>
+
+                <div class="quick-card" onclick="alert('Opening services...')">
+                    <div class="quick-card-icon">👥</div>
+                    <h3>Services</h3>
+                    <p>Visitor Center</p>
+                </div>
+
+                <div class="quick-card" onclick="alert('Opening bookstore...')">
+                    <div class="quick-card-icon">🛍️</div>
+                    <h3>Bookstore</h3>
+                    <p>Gift Shop</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map & Route Page -->
+    <div class="page" id="mapPage">
+        <div class="header">
+            <div class="header-top">
+                <button class="back-btn" onclick="history.back()">←</button>
+                <button style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">⋮</button>
+            </div>
+        </div>
+
+        <div class="map-container" style="margin: 0; border-radius: 0;">
+            <div class="map-placeholder">
+                <div class="map-marker start"></div>
+                <div class="map-marker end"></div>
+                <div class="map-route"></div>
+                <div style="position: absolute; bottom: 20px; left: 20px; background: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.875rem;">
+                    Building C
+                </div>
+            </div>
+            <div class="map-info">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3>To</h3>
+                    <button style="background: white; border: 2px solid var(--primary); color: var(--primary); padding: 0.5rem 1rem; border-radius: 20px; cursor: pointer;">
+                        🧭 Start Route
+                    </button>
+                </div>
+                <div class="map-destination" id="mapDestination">Building C - Room 305</div>
+                
+                <div class="map-stats">
+                    <div class="map-stat">
+                        <span class="map-stat-icon">🕐</span>
+                        <div>
+                            <div class="map-stat-label">ETA</div>
+                            <div class="map-stat-value">12 min</div>
+                        </div>
+                    </div>
+                    <div class="map-stat">
+                        <span class="map-stat-icon">📍</span>
+                        <div>
+                            <div class="map-stat-label">Distance</div>
+                            <div class="map-stat-value">0.3 mi</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="navigateTo('arrival')">
+                    🧭 Start Route
+                </button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div style="background: var(--surface); padding: 1rem; border-radius: 12px; margin-top: 1rem;">
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="chip" style="background: var(--primary); color: white;">Walking Route</button>
+                    <button class="chip">Accessible</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Events Page -->
+    <div class="page" id="eventsPage">
+        <div class="header">
+            <div class="header-top">
+                <button class="back-btn" onclick="navigateTo('home')">←</button>
+                <h2 style="color: white; flex: 1; text-align: center;">Campus Events</h2>
+                <div style="width: 40px;"></div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <div class="location-list">
+                    <div class="location-item">
+                        <div style="background: linear-gradient(135deg, #667eea, #764ba2); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white;">
+                            🎵
+                        </div>
+                        <div class="location-info" style="flex: 1;">
+                            <h3>Winter Concert</h3>
+                            <p>Nov 25, 2025 • 7:00 PM</p>
+                            <p style="margin-top: 0.25rem;">Student Center Auditorium</p>
+                        </div>
+                    </div>
+
+                    <div class="location-item">
+                        <div style="background: linear-gradient(135deg, #f093fb, #f5576c); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white;">
+                            💻
+                        </div>
+                        <div class="location-info" style="flex: 1;">
+                            <h3>Tech Workshop</h3>
+                            <p>Nov 28, 2025 • 2:00 PM</p>
+                            <p style="margin-top: 0.25rem;">Engineering Building Lab 3</p>
+                        </div>
+                    </div>
+
+                    <div class="location-item">
+                        <div style="background: linear-gradient(135deg, #4facfe, #00f2fe); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white;">
+                            ⚽
+                        </div>
+                        <div class="location-info" style="flex: 1;">
+                            <h3>Sports Tournament</h3>
+                            <p>Dec 1, 2025 • 4:00 PM</p>
+                            <p style="margin-top: 0.25rem;">Sports Complex</p>
+                        </div>
+                    </div>
+
+                    <div class="location-item">
+                        <div style="background: linear-gradient(135deg, #fa709a, #fee140); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white;">
+                            🎨
+                        </div>
+                        <div class="location-info" style="flex: 1;">
+                            <h3>Art Exhibition</h3>
+                            <p>Dec 5, 2025 • 10:00 AM</p>
+                            <p style="margin-top: 0.25rem;">Arts Building Gallery</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accessibility Page -->
+    <div class="page" id="accessibilityPage">
+        <div class="header">
+            <div class="header-top">
+                <button class="back-btn" onclick="navigateTo('home')">←</button>
+                <h2 style="color: white; flex: 1; text-align: center;">Accessibility Mode</h2>
+                <button class="settings-btn" onclick="navigateTo('accessibilitySettings')">⚙️</button>
+            </div>
+        </div>
+
+        <div class="welcome-section" style="margin: 1rem; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white;">
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                <span style="font-size: 2rem;">♿</span>
+                <div>
+                    <h2 style="color: white; margin-bottom: 0.25rem;">Welcome back,</h2>
+                    <h1 style="color: white;">Omar Ahmed</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="search-container">
+                <input type="text" class="search-bar" placeholder="Search accessible destinations">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="section">
+                <h2 style="margin-bottom: 1rem;">Accessibility Features</h2>
+                <div class="accessibility-grid">
+                    <div class="accessibility-feature" onclick="navigateTo('accessibilitySettings')">
+                        <div class="accessibility-feature-icon">📝</div>
+                        <h3>Large Text</h3>
+                    </div>
+                    <div class="accessibility-feature" onclick="navigateTo('accessibilitySettings')">
+                        <div class="accessibility-feature-icon">👁️</div>
+                        <h3>High Contrast</h3>
+                    </div>
+                    <div class="accessibility-feature" onclick="navigateTo('accessibilitySettings')">
+                        <div class="accessibility-feature-icon">🔊</div>
+                        <h3>Voice Guide</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2>Accessible Destinations</h2>
+                    <span style="background: var(--primary-light); color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.813rem;">4 found</span>
+                </div>
+                <div class="location-list">
+                    <div class="location-item" onclick="navigateTo('map', 'Main Library')">
+                        <div class="location-icon">📚</div>
+                        <div class="location-info" style="flex: 1;">
+                            <h3>Main Library</h3>
+                            <p>♿ Fully Accessible</p>
+                            <p style="color: var(--primary); font-size: 0.75rem;">✓ Ramps ✓ Wide doors ✓ Elevator</p>
+                        </div>
+                        <div>
+                            <div class="location-distance">8 min</div>
+                            <div style="font-size: 0.75rem; color: var(--text-light);">0.3 mi</div>
+                        </div>
+                    </div>
+
+                    <div class="location-item" onclick="navigateTo('map', 'Student Center')">
+                        <div class="location-icon">🏛️</div>
+                        <div class="location-info" style="flex: 1;">
+                            <h3>Student Center</h3>
+                            <p>♿ Accessible via ramp</p>
+                            <p style="color: var(--primary); font-size: 0.75rem;">✓ Ground floor entry</p>
+                        </div>
+                        <div>
+                            <div class="location-distance">12 min</div>
+                            <div style="font-size: 0.75rem; color: var(--text-light);">0.5 mi</div>
+                        </div>
+                    </div>
+
+                    <div class="location-item" onclick="navigateTo('map', 'Dining Hall')">
+                        <div class="location-icon">🍽️</div>
+                        <div class="location-info" style="flex: 1;">
+                            <h3>Dining Hall</h3>
+                            <p>♿ Elevator access</p>
+                            <p style="color: var(--primary); font-size: 0.75rem;">✓ Accessible seating</p>
+                        </div>
+                        <div>
+                            <div class="location-distance">10 min</div>
+                            <div style="font-size: 0.75rem; color: var(--text-light);">0.4 mi</div>
+                        </div>
+                    </div>
+
+                    <div class="location-item" onclick="navigateTo('map', 'Coffee Shop')">
+                        <div class="location-icon">☕</div>
+                        <div class="location-info" style="flex: 1;">
+                            <h3>Coffee Shop</h3>
+                            <p>♿ Ground level entrance</p>
+                        </div>
+                        <div>
+                            <div class="location-distance">5 min</div>
+                            <div style="font-size: 0.75rem; color: var(--text-light);">0.2 mi</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accessibility Settings Page -->
+    <div class="page" id="accessibilitySettingsPage">
+        <div class="header">
+            <div class="header-top">
+                <button class="back-btn" onclick="navigateTo('accessibility')">←</button>
+                <h2 style="color: white; flex: 1; text-align: center;">Accessibility Settings</h2>
+                <div style="width: 40px;"></div>
+            </div>
+        </div>
+
+        <div class="container">
+            <p style="text-align: center; color: white; padding: 1rem;">Customize your experience</p>
+
+            <div class="settings-section">
+                <h3>Visual Settings</h3>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Font Size</h4>
+                        <p>Adjust text size throughout the app</p>
+                        <input type="range" min="16" max="24" value="16" style="width: 100%; margin-top: 0.5rem;" onchange="adjustFontSize(this.value)">
+                        <p style="font-size: 0.75rem; margin-top: 0.25rem;"><span id="fontSizeValue">100</span>%</p>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>High Contrast Mode</h4>
+                        <p>Enhance text visibility</p>
+                    </div>
+                    <div class="toggle-switch" onclick="toggleHighContrast(this)"></div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Large Touch Targets</h4>
+                        <p>Easier to tap</p>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSetting(this)"></div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Audio & Voice</h3>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Voice Input</h4>
+                        <p>Search by speaking</p>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSetting(this)"></div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Voice Guidance</h4>
+                        <p>Audio directions</p>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSetting(this)"></div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Accessible Routes</h3>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Always Show Accessible Routes</h4>
+                        <p>Prioritize wheelchair-accessible paths</p>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSetting(this)"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Page -->
+    <div class="page" id="settingsPage">
+        <div class="header">
+            <div class="header-top">
+                <button class="back-btn" onclick="navigateTo('home')">←</button>
+                <h2 style="color: white; flex: 1; text-align: center;">Settings</h2>
+                <div style="width: 40px;"></div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="settings-section">
+                <h3>Theme</h3>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Choose Your Experience</h4>
+                        <p>Select the interface that suits you best</p>
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
+                    <button class="btn" onclick="switchTheme('student')">Student (Blue)</button>
+                    <button class="btn btn-secondary" onclick="switchTheme('staff')">Staff (Purple)</button>
+                    <button class="btn btn-secondary" onclick="switchTheme('visitor')">Visitor (Orange)</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Accessibility</h3>
+                <div class="setting-item" onclick="navigateTo('accessibilitySettings')">
+                    <div class="setting-info">
+                        <h4>Accessibility Settings</h4>
+                        <p>Configure accessibility features</p>
+                    </div>
+                    <span>→</span>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Language</h3>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>App Language</h4>
+                        <p>English (العربية coming soon)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>About</h3>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>ROAM Campus Navigation</h4>
+                        <p>Version 1.0.0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Arrival Screen -->
+    <div class="page" id="arrivalPage">
+        <div class="header">
+            <div class="header-top">
+                <div style="width: 40px;"></div>
+                <div style="flex: 1;"></div>
+                <div style="width: 40px;"></div>
+            </div>
+        </div>
+
+        <div class="arrival-screen">
+            <div class="arrival-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+            </div>
+
+            <h1>You've Arrived!</h1>
+            <h2 id="arrivalDestination">Building C - Room 305</h2>
+
+            <div class="feedback-section">
+                <div style="background: rgba(0,0,0,0.02); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h4 style="margin-bottom: 0.5rem;">📍 Your destination</h4>
+                    <p>Third floor, east wing</p>
+                    <p style="margin-top: 0.25rem;">Room is on your left</p>
+                </div>
+
+                <h3>How was your navigation experience?</h3>
+                <div class="emoji-feedback">
+                    <span onclick="submitFeedback(1)">😢</span>
+                    <span onclick="submitFeedback(2)">😕</span>
+                    <span onclick="submitFeedback(3)">😐</span>
+                    <span onclick="submitFeedback(4)">🙂</span>
+                    <span onclick="submitFeedback(5)">😄</span>
+                </div>
+
+                <button class="btn btn-secondary" onclick="saveFavorite()" style="margin-bottom: 0.5rem;">
+                    ⭐ Save as Favorite
+                </button>
+            </div>
+
+            <button class="btn" onclick="navigateTo('home')">
+                🏠 Back to Home
+            </button>
+            <button class="btn btn-secondary" onclick="navigateTo('search')" style="margin-top: 0.5rem;">
+                Find Another Destination
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
